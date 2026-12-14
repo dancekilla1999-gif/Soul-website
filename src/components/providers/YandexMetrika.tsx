@@ -1,6 +1,8 @@
 "use client";
 
+import { Suspense, useEffect, useRef } from "react";
 import Script from "next/script";
+import { usePathname, useSearchParams } from "next/navigation";
 
 /**
  * Счётчик SOUL (soul.msk.ru) — можно переопределить через env
@@ -14,9 +16,47 @@ import Script from "next/script";
  */
 const DEFAULT_COUNTER_ID = "111369375";
 
+/**
+ * Старый счётчик SOUL, по которому Егору приходят отчёты.
+ * Захардкожен: env не трогаем. Работает рядом с основным счётчиком
+ * (tag.js общий, ym поддерживает несколько счётчиков на странице).
+ */
+const OLD_COUNTER_ID = 112094142;
+
 function getCounterId(): string {
   const fromEnv = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID?.replace(/\D/g, "");
   return fromEnv || DEFAULT_COUNTER_ID;
+}
+
+/**
+ * SPA-переходы (next/link) не перезагружают страницу, поэтому Метрика сама
+ * не фиксирует просмотр. Отправляем hit в старый счётчик 112094142 при смене
+ * маршрута. Основной счётчик не трогаем.
+ * init без defer:true — первый просмотр уже засчитан при init,
+ * поэтому первый запуск эффекта пропускаем.
+ */
+function OldCounterRouteHits() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const isFirst = useRef(true);
+  const search = searchParams?.toString() ?? "";
+
+  useEffect(() => {
+    if (isFirst.current) {
+      isFirst.current = false;
+      return;
+    }
+    // @ts-expect-error ym injects globally
+    const ym = window.ym;
+    if (typeof ym !== "function") return;
+    try {
+      ym(OLD_COUNTER_ID, "hit", window.location.href);
+    } catch {
+      // ignore
+    }
+  }, [pathname, search]);
+
+  return null;
 }
 
 /**
@@ -43,6 +83,15 @@ ym(${counterId}, "init", {
   webvisor: true,
   ecommerce: "dataLayer"
 });
+// Без ssr:true: tag.js загружен как tag.js?id=<основной счётчик>, и при
+// ssr:true Метрика молча пропускает init любого другого номера счётчика.
+ym(${OLD_COUNTER_ID}, "init", {
+  clickmap: true,
+  trackLinks: true,
+  accurateTrackBounce: true,
+  webvisor: true,
+  ecommerce: "dataLayer"
+});
       `}</Script>
       <noscript>
         <div>
@@ -54,6 +103,19 @@ ym(${counterId}, "init", {
           />
         </div>
       </noscript>
+      <noscript>
+        <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`https://mc.yandex.ru/watch/${OLD_COUNTER_ID}`}
+            style={{ position: "absolute", left: "-9999px" }}
+            alt=""
+          />
+        </div>
+      </noscript>
+      <Suspense fallback={null}>
+        <OldCounterRouteHits />
+      </Suspense>
     </>
   );
 }
