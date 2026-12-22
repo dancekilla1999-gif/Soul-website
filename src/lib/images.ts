@@ -34,7 +34,6 @@ export const images = {
     logoWall: "/images/gallery/logo-wall.jpg",
   },
   events: {
-    saturdayPoster: "/images/events/event-saturday-poster.jpg",
     poster1: "/images/events/poster-1.jpg",
     poster2: "/images/events/poster-2.jpg",
     poster3: "/images/events/poster-3.jpg",

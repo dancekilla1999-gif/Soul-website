@@ -662,33 +662,20 @@
   ],
   "events": [
     {
-      "date": "27.09",
-      "weekday": "Воскресенье",
-      "title": "Дарья Белицер",
-      "subtitle": "Сольный концерт",
-      "time": "18:00",
+      "date": "06.02.2027",
+      "weekday": "Суббота",
+      "title": "Ужин с приговором",
+      "subtitle": "Иммерсивный детектив",
+      "time": "19:00",
       "lineup": [
-        "Сольный концерт",
-        "Живой вокал",
-        "12+"
+        "Сбор гостей в 18:00",
+        "Начало в 19:00",
+        "Билеты и бронь столов: 8 908 133-24-59"
       ],
-      "poster": "/images/events/belitser-27-09.jpg",
+      "poster": "/images/events/uzhin-s-prigovorom-06-02-2027.jpg",
       "featured": true,
-      "posterHasInfo": true
-    },
-    {
-      "date": "11.09",
-      "weekday": "Пятница",
-      "title": "Пятничный вечер",
-      "subtitle": "Диджей-сет: Грейли · Перкуссионное шоу",
-      "time": "21:00",
-      "lineup": [
-        "Диджей-сет — Грейли",
-        "Перкуссионное шоу"
-      ],
-      "poster": "/images/events/event-saturday-poster.jpg",
-      "video": "/videos/event-saturday.mp4",
-      "featured": false
+      "posterHasInfo": true,
+      "posterFull": true
     },
     {
       "date": "Скоро",
