@@ -42,7 +42,14 @@ export function Events({ showHeading = true }: { showHeading?: boolean } = {}) {
                 event.featured && "lg:border-gold/35"
               )}
             >
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div
+                className={cn(
+                  "relative overflow-hidden",
+                  // Вертикальный постер 9:16 показываем целиком, поэтому
+                  // карточка берёт его пропорции, а не общие 3:4.
+                  event.posterFull ? "aspect-[941/1672]" : "aspect-[3/4]"
+                )}
+              >
                 {event.video ? (
                   <video
                     src={event.video}
@@ -62,10 +69,11 @@ export function Events({ showHeading = true }: { showHeading?: boolean } = {}) {
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={cn(
-                      "object-cover object-[center_20%] transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]",
+                      event.posterFull ? "object-contain" : "object-cover object-[center_20%]",
+                      "transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]",
                       // Два "скоро" тизера используют похожую иллюстрацию — сдвигаем
                       // тон одной в изумрудный, чтобы карточки не читались как одна и та же картинка.
-                      !event.featured && i % 2 !== 0 && "hue-rotate-[130deg] saturate-[0.65]"
+                      !event.featured && i % 2 === 0 && "hue-rotate-[130deg] saturate-[0.65]"
                     )}
                   />
                 )}
@@ -77,7 +85,7 @@ export function Events({ showHeading = true }: { showHeading?: boolean } = {}) {
                   <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-noir from-0% via-noir via-50% to-transparent" />
                 )}
 
-                {event.featured && (
+                {event.featured && !event.posterFull && (
                   <span className="absolute left-5 top-5 border border-gold/50 bg-noir/60 px-3 py-1 text-[12px] uppercase tracking-eyebrow text-gold backdrop-blur-sm">
                     Главное событие
                   </span>
