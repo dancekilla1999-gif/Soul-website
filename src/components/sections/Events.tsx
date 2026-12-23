@@ -31,7 +31,13 @@ export function Events({ showHeading = true }: { showHeading?: boolean } = {}) {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-10% 0px" }}
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+          className={cn(
+            "grid gap-8",
+            // Одно событие — карточка по центру, без пустых колонок сетки.
+            events.length === 1
+              ? "mx-auto max-w-[420px] grid-cols-1"
+              : "md:grid-cols-2 lg:grid-cols-3"
+          )}
         >
           {events.map((event, i) => (
             <motion.li

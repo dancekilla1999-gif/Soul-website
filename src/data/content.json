@@ -676,32 +676,6 @@
       "featured": true,
       "posterHasInfo": true,
       "posterFull": true
-    },
-    {
-      "date": "Скоро",
-      "weekday": "",
-      "title": "Открытие",
-      "subtitle": "Оазис природы в сердце Москвы",
-      "time": "",
-      "lineup": [
-        "Иммерсивное шоу",
-        "Живая музыка"
-      ],
-      "poster": "/images/events/poster-2.jpg",
-      "featured": false
-    },
-    {
-      "date": "Скоро",
-      "weekday": "",
-      "title": "Впечатления Соул",
-      "subtitle": "Хрусталь, зелень и свет",
-      "time": "",
-      "lineup": [
-        "Диджей-сеты",
-        "Авторская кухня"
-      ],
-      "poster": "/images/events/poster-3.jpg",
-      "featured": false
     }
   ],
   "gallery": [
